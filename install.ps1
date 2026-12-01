@@ -20,7 +20,7 @@ param(
 $Owner   = 'cybershbd'                          # GitHub username
 $Repo    = 'IndianVisa-Autofill'                 # GitHub repo name
 $Branch  = 'main'                               # branch
-$ZipPath = 'dist/sh-autofill-extension.zip'     # repo-te zip er path (stable raw link er jonno)
+$ZipPath = 'sh-autofill-extension.zip'         # repo-root-e zip (dist/ nei — raw link: /raw/refs/heads/main/...)
 # ────────────────────────────────────────────────────────────────────────────
 
 $ApiBase = "https://api.github.com/repos/$Owner/$Repo"
@@ -31,7 +31,7 @@ $AppDir  = Join-Path $env:LOCALAPPDATA 'SHIndianAutofill'
 function Info($m)  { Write-Host $m -ForegroundColor Cyan }
 function Ok($m)    { Write-Host $m -ForegroundColor Green }
 function Warn($m)  { Write-Host $m -ForegroundColor Yellow }
-function Die($m)   { Write-Host ('⛔ ' + $m) -ForegroundColor Red; return }
+function Die($m)   { Write-Host ('⛔ ' + $m) -ForegroundColor Red; if ($env:SH_NO_EXIT -ne '1') { exit 1 } }
 
 # ══════════════════════════ ADMIN: UPLOAD MODE ═════════════════════════════
 if ($Upload) {
